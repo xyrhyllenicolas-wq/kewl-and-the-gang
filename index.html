@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,7 +33,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 85px;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -133,7 +134,7 @@
     }
 
     .nav {
-      min-height: 76px;
+      min-height: 100px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -143,20 +144,21 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 180px;
+      gap: 16px;
+      min-width: 260px;
     }
 
     .brand img {
-      width: 58px;
-      height: 52px;
+      width: 82px;
+      height: 76px;
       object-fit: contain;
       border-radius: 3px;
+      flex-shrink: 0;
     }
 
     .brand-text {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.55rem;
       line-height: .9;
       font-weight: 800;
       letter-spacing: .04em;
@@ -165,9 +167,9 @@
     .brand-text span {
       display: block;
       color: var(--cyan);
-      font-size: .75rem;
+      font-size: .85rem;
       letter-spacing: .2em;
-      margin-top: 5px;
+      margin-top: 7px;
     }
 
     .nav-links {
@@ -205,7 +207,7 @@
     /* HERO */
 
     .hero {
-      min-height: 690px;
+      min-height: 760px;
       display: flex;
       align-items: center;
       position: relative;
@@ -218,7 +220,16 @@
 
     .hero-content {
       padding: 100px 0;
-      max-width: 850px;
+      max-width: 1000px;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(420px, 85vw);
+      max-height: 300px;
+      object-fit: contain;
+      object-position: left center;
+      margin-bottom: 35px;
     }
 
     .hero-label {
@@ -953,16 +964,25 @@
       }
 
       .nav {
-        min-height: 70px;
+        min-height: 82px;
+      }
+
+      .brand {
+        gap: 12px;
+        min-width: 0;
       }
 
       .brand img {
-        width: 48px;
-        height: 45px;
+        width: 65px;
+        height: 60px;
       }
 
       .brand-text {
-        font-size: 1.1rem;
+        font-size: 1.25rem;
+      }
+
+      .brand-text span {
+        font-size: .7rem;
       }
 
       .nav-links {
@@ -970,12 +990,18 @@
       }
 
       .hero {
-        min-height: 650px;
+        min-height: 720px;
         background-position: 58% center;
       }
 
       .hero-content {
         padding: 90px 0;
+      }
+
+      .hero-logo {
+        width: min(340px, 88vw);
+        max-height: 240px;
+        margin-bottom: 30px;
       }
 
       .hero h1 {
@@ -1143,6 +1169,13 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
+
+          <img
+            class="hero-logo"
+            src="logo.jpg"
+            alt="KEWL & THE GANG Ocean Adventures"
+          >
+
           <div class="hero-label">KEWL & THE GANG · CAPE TOWN</div>
 
           <h1>
