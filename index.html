@@ -25,16 +25,9 @@
       --line: rgba(255,255,255,.15);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
     body {
       background: var(--ink);
@@ -43,24 +36,11 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: 0 auto;
-    }
+    .container { width: min(1160px, 90%); margin: 0 auto; }
 
     .eyebrow {
       color: var(--cyan);
@@ -189,9 +169,7 @@
       transition: .2s;
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
+    .nav-links a:hover { color: var(--cyan); }
 
     .nav-links .nav-cta {
       background: var(--yellow);
@@ -215,13 +193,10 @@
       background:
         linear-gradient(90deg, rgba(3,19,27,.88), rgba(3,19,27,.42) 60%, rgba(3,19,27,.2)),
         linear-gradient(0deg, rgba(3,19,27,.45), transparent 55%),
-        url("group-ocean.jpg") center/cover no-repeat;
+        url("lightocean.jpg") center/cover no-repeat;
     }
 
-    .hero-content {
-      padding: 100px 0;
-      max-width: 1000px;
-    }
+    .hero-content { padding: 100px 0; max-width: 1000px; }
 
     .hero-logo {
       display: block;
@@ -251,10 +226,7 @@
       max-width: 900px;
     }
 
-    .hero h1 span {
-      display: block;
-      color: var(--cyan);
-    }
+    .hero h1 span { display: block; color: var(--cyan); }
 
     .hero-subtitle {
       font-size: clamp(1rem, 2vw, 1.25rem);
@@ -264,11 +236,7 @@
       font-weight: 600;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
 
     .hero-note {
       margin-top: 55px;
@@ -294,13 +262,8 @@
       align-items: center;
     }
 
-    .about .eyebrow {
-      color: var(--blue);
-    }
-
-    .about .section-intro {
-      color: #52646a;
-    }
+    .about .eyebrow { color: var(--blue); }
+    .about .section-intro { color: #52646a; }
 
     .about-copy p {
       margin-bottom: 18px;
@@ -308,13 +271,9 @@
       color: #344b53;
     }
 
-    .about-copy strong {
-      color: var(--ink);
-    }
+    .about-copy strong { color: var(--ink); }
 
-    .about-image {
-      position: relative;
-    }
+    .about-image { position: relative; }
 
     .about-image img {
       width: 100%;
@@ -337,21 +296,65 @@
       transform: rotate(-4deg);
     }
 
+    /* THE GANG */
+
+    .gang {
+      padding: 105px 0;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .gang .eyebrow { color: var(--blue); }
+    .gang .section-intro { color: #53666c; }
+
+    .gang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .person {
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(6,27,37,.08);
+    }
+
+    .person img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .4s ease;
+    }
+
+    .person:hover img { transform: scale(1.04); }
+
+    .person-info { padding: 22px 24px 25px; }
+
+    .person-info h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .person-info p {
+      margin-top: 5px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
     /* HOW IT WORKS */
 
-    .how {
-      padding: 100px 0;
-      background: var(--deep);
-    }
+    .how { padding: 100px 0; background: var(--deep); }
 
-    .how-heading {
-      text-align: center;
-      margin-bottom: 55px;
-    }
+    .how-heading { text-align: center; margin-bottom: 55px; }
 
-    .how-heading .section-intro {
-      margin: 0 auto;
-    }
+    .how-heading .section-intro { margin: 0 auto; }
 
     .steps {
       display: grid;
@@ -396,10 +399,7 @@
 
     /* SERVICES */
 
-    .services {
-      padding: 105px 0;
-      background: var(--ink);
-    }
+    .services { padding: 105px 0; background: var(--ink); }
 
     .services-heading {
       display: flex;
@@ -446,9 +446,7 @@
       background: linear-gradient(145deg, #10546a, #082b39);
     }
 
-    .service-card:hover::before {
-      transform: scale(1.3);
-    }
+    .service-card:hover::before { transform: scale(1.3); }
 
     .service-number {
       color: var(--yellow);
@@ -485,73 +483,9 @@
       text-transform: uppercase;
     }
 
-    /* THE GANG */
-
-    .gang {
-      padding: 105px 0;
-      background: var(--sand);
-      color: var(--ink);
-    }
-
-    .gang .eyebrow {
-      color: var(--blue);
-    }
-
-    .gang .section-intro {
-      color: #53666c;
-    }
-
-    .gang-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 45px;
-    }
-
-    .person {
-      background: white;
-      overflow: hidden;
-      box-shadow: 0 10px 35px rgba(6,27,37,.08);
-    }
-
-    .person img {
-      width: 100%;
-      height: 340px;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform .4s ease;
-    }
-
-    .person:hover img {
-      transform: scale(1.04);
-    }
-
-    .person-info {
-      padding: 22px 24px 25px;
-    }
-
-    .person-info h3 {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .person-info p {
-      margin-top: 5px;
-      color: var(--blue);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
     /* EQUIPMENT */
 
-    .equipment {
-      padding: 75px 0;
-      background: #0a3443;
-    }
+    .equipment { padding: 75px 0; background: #0a3443; }
 
     .equipment-inner {
       display: grid;
@@ -588,13 +522,8 @@
       align-items: center;
     }
 
-    .pricing .eyebrow {
-      color: var(--blue);
-    }
-
-    .pricing .section-intro {
-      color: #53666c;
-    }
+    .pricing .eyebrow { color: var(--blue); }
+    .pricing .section-intro { color: #53666c; }
 
     .price-panel {
       background: var(--ink);
@@ -610,11 +539,7 @@
       margin-bottom: 8px;
     }
 
-    .price-caption {
-      color: #a8c0c7;
-      font-size: .85rem;
-      margin-bottom: 25px;
-    }
+    .price-caption { color: #a8c0c7; font-size: .85rem; margin-bottom: 25px; }
 
     .currency-label {
       display: block;
@@ -699,14 +624,8 @@
         url("ethan-freediving.jpg") center/cover no-repeat;
     }
 
-    .booking .section-title {
-      max-width: 800px;
-      margin: 0 auto 20px;
-    }
-
-    .booking .section-intro {
-      margin: 0 auto 30px;
-    }
+    .booking .section-title { max-width: 800px; margin: 0 auto 20px; }
+    .booking .section-intro { margin: 0 auto 30px; }
 
     .booking-phone {
       font-family: "Barlow Condensed", sans-serif;
@@ -725,21 +644,12 @@
       margin: 20px 0 30px;
     }
 
-    /* BOOK THE GANG / SHOP / TRAVEL */
+    /* OFFERINGS */
 
-    .offerings {
-      padding: 100px 0;
-      background: #0a3443;
-    }
+    .offerings { padding: 100px 0; background: #0a3443; }
 
-    .offerings-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .offerings-heading .section-intro {
-      margin: 0 auto;
-    }
+    .offerings-heading { text-align: center; margin-bottom: 45px; }
+    .offerings-heading .section-intro { margin: 0 auto; }
 
     .offerings-grid {
       display: grid;
@@ -782,16 +692,9 @@
       margin-bottom: 12px;
     }
 
-    .offering-card p {
-      color: #b8cdd2;
-      font-size: .9rem;
-      line-height: 1.75;
-    }
+    .offering-card p { color: #b8cdd2; font-size: .9rem; line-height: 1.75; }
 
-    .offering-card .service-link {
-      margin-top: auto;
-      padding-top: 20px;
-    }
+    .offering-card .service-link { margin-top: auto; padding-top: 20px; }
 
     /* DESTINATIONS */
 
@@ -802,9 +705,7 @@
         url("ethan-fishing.jpg") center/cover no-repeat;
     }
 
-    .destination-content {
-      max-width: 900px;
-    }
+    .destination-content { max-width: 900px; }
 
     .destination-tag {
       display: inline-block;
@@ -826,10 +727,7 @@
       margin-bottom: 25px;
     }
 
-    .destination-content h2 span {
-      display: block;
-      color: var(--cyan);
-    }
+    .destination-content h2 span { display: block; color: var(--cyan); }
 
     .destination-slogan {
       font-family: "Barlow Condensed", sans-serif;
@@ -845,12 +743,7 @@
       margin-bottom: 18px;
     }
 
-    .destination-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 35px 0;
-    }
+    .destination-list { display: flex; flex-wrap: wrap; gap: 12px; margin: 35px 0; }
 
     .destination-item {
       padding: 14px 20px;
@@ -870,9 +763,7 @@
       margin: 35px 0 20px;
     }
 
-    .destination-cta {
-      margin-top: 20px;
-    }
+    .destination-cta { margin-top: 20px; }
 
     /* FOOTER */
 
@@ -904,99 +795,45 @@
       letter-spacing: .2em;
     }
 
-    .footer-copy {
-      color: #8da6ad;
-      font-size: .75rem;
-      line-height: 1.7;
-    }
+    .footer-copy { color: #8da6ad; font-size: .75rem; line-height: 1.7; }
 
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
-    .footer-links a {
-      color: #c4d5d9;
-      font-size: .75rem;
-      font-weight: 700;
-    }
-
-    .footer-links a:hover {
-      color: var(--cyan);
-    }
+    .footer-links a { color: #c4d5d9; font-size: .75rem; font-weight: 700; }
+    .footer-links a:hover { color: var(--cyan); }
 
     /* RESPONSIVE */
 
     @media (max-width: 900px) {
-      .nav {
-        gap: 15px;
-      }
+      .nav { gap: 15px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .62rem; }
 
-      .nav-links {
-        gap: 12px;
-      }
+      .about-grid, .pricing-grid, .equipment-inner { gap: 35px; }
 
-      .nav-links a {
-        font-size: .62rem;
-      }
-
-      .about-grid,
-      .pricing-grid,
-      .equipment-inner {
-        gap: 35px;
-      }
-
-      .services-grid,
-      .gang-grid,
-      .offerings-grid {
+      .services-grid, .gang-grid, .offerings-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 760px) {
-      html {
-        scroll-padding-top: 75px;
-      }
+      html { scroll-padding-top: 75px; }
 
-      .container {
-        width: min(100% - 36px, 600px);
-      }
+      .container { width: min(100% - 36px, 600px); }
 
-      .nav {
-        min-height: 82px;
-      }
+      .nav { min-height: 82px; }
 
-      .brand {
-        gap: 12px;
-        min-width: 0;
-      }
+      .brand { gap: 12px; min-width: 0; }
 
-      .brand img {
-        width: 65px;
-        height: 60px;
-      }
+      .brand img { width: 65px; height: 60px; }
 
-      .brand-text {
-        font-size: 1.25rem;
-      }
+      .brand-text { font-size: 1.25rem; }
+      .brand-text span { font-size: .7rem; }
 
-      .brand-text span {
-        font-size: .7rem;
-      }
+      .nav-links { display: none; }
 
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        min-height: 720px;
-        background-position: 58% center;
-      }
-
-      .hero-content {
-        padding: 90px 0;
-      }
+      .hero { min-height: 720px; background-position: 58% center; }
+      .hero-content { padding: 90px 0; }
 
       .hero-logo {
         width: min(340px, 88vw);
@@ -1004,135 +841,48 @@
         margin-bottom: 30px;
       }
 
-      .hero h1 {
-        font-size: clamp(4rem, 17vw, 6.5rem);
-      }
+      .hero h1 { font-size: clamp(4rem, 17vw, 6.5rem); }
+      .hero-note { margin-top: 40px; }
 
-      .hero-note {
-        margin-top: 40px;
-      }
-
-      .about,
-      .how,
-      .services,
-      .gang,
-      .pricing,
-      .booking,
-      .offerings,
-      .destinations {
+      .about, .how, .services, .gang, .pricing, .booking, .offerings, .destinations {
         padding: 75px 0;
       }
 
-      .about-grid,
-      .pricing-grid,
-      .equipment-inner {
-        grid-template-columns: 1fr;
-      }
+      .about-grid, .pricing-grid, .equipment-inner { grid-template-columns: 1fr; }
 
-      .about-image {
-        margin: 10px 15px 0 0;
-      }
+      .about-image { margin: 10px 15px 0 0; }
+      .about-image img { height: 350px; }
+      .about-stamp { right: -12px; }
 
-      .about-image img {
-        height: 350px;
-      }
+      .steps { grid-template-columns: 1fr; gap: 12px; }
 
-      .about-stamp {
-        right: -12px;
-      }
+      .step { min-height: auto; padding: 25px; }
+      .step-number { font-size: 3rem; margin-bottom: 10px; }
 
-      .steps {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
+      .services-heading { display: block; }
+      .services-heading .section-intro { margin-top: 15px; }
 
-      .step {
-        min-height: auto;
-        padding: 25px;
-      }
+      .services-grid, .gang-grid, .offerings-grid { grid-template-columns: 1fr; }
 
-      .step-number {
-        font-size: 3rem;
-        margin-bottom: 10px;
-      }
+      .service-card { min-height: 220px; }
+      .person img { height: 380px; }
+      .equipment { padding: 65px 0; }
+      .price-panel { padding: 27px 22px; }
+      .booking-phone { font-size: 2rem; }
+      .destination-list { gap: 9px; }
+      .destination-item { padding: 12px 14px; }
 
-      .services-heading {
-        display: block;
-      }
-
-      .services-heading .section-intro {
-        margin-top: 15px;
-      }
-
-      .services-grid,
-      .gang-grid,
-      .offerings-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .service-card {
-        min-height: 220px;
-      }
-
-      .person img {
-        height: 380px;
-      }
-
-      .equipment {
-        padding: 65px 0;
-      }
-
-      .price-panel {
-        padding: 27px 22px;
-      }
-
-      .booking-phone {
-        font-size: 2rem;
-      }
-
-      .destination-list {
-        gap: 9px;
-      }
-
-      .destination-item {
-        padding: 12px 14px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 430px) {
-      .hero h1 {
-        font-size: 3.8rem;
-      }
-
-      .hero-subtitle {
-        font-size: .95rem;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .section-title {
-        font-size: 3rem;
-      }
-
-      .person img {
-        height: 330px;
-      }
-
-      .destination-content h2 {
-        font-size: 3.5rem;
-      }
+      .hero h1 { font-size: 3.8rem; }
+      .hero-subtitle { font-size: .95rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .section-title { font-size: 3rem; }
+      .person img { height: 330px; }
+      .destination-content h2 { font-size: 3.5rem; }
     }
   </style>
 </head>
@@ -1142,7 +892,7 @@
   <header>
     <div class="container nav">
       <a href="#home" class="brand">
-        <img src="logo.jpg" alt="KEWL & THE GANG logo">
+        <img src="logo-transparent.png" alt="KEWL & THE GANG logo">
         <div class="brand-text">
           KEWL & THE GANG
           <span>OCEAN ADVENTURES</span>
@@ -1151,9 +901,9 @@
 
       <nav class="nav-links">
         <a href="#about">About</a>
+        <a href="#gang">Meet the Gang</a>
         <a href="#how">How It Works</a>
         <a href="#services">Adventures</a>
-        <a href="#gang">The Gang</a>
         <a href="#pricing">Pricing</a>
         <a href="#offerings">More</a>
         <a href="#destinations">Travel</a>
@@ -1169,12 +919,7 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
-
-          <img
-            class="hero-logo"
-            src="logo.jpg"
-            alt="KEWL & THE GANG Ocean Adventures"
-          >
+          <img class="hero-logo" src="logo-transparent.png" alt="KEWL & THE GANG Ocean Adventures">
 
           <div class="hero-label">KEWL & THE GANG · CAPE TOWN</div>
 
@@ -1203,7 +948,6 @@
 
     <section class="about" id="about">
       <div class="container about-grid">
-
         <div class="about-copy">
           <div class="eyebrow">A little about us</div>
           <h2 class="section-title">OCEAN ADVENTURES</h2>
@@ -1231,7 +975,52 @@
           <img src="group-ocean.jpg" alt="The KEWL & THE GANG ocean crew">
           <div class="about-stamp">Only good vibes!</div>
         </div>
+      </div>
+    </section>
 
+    <!-- MEET THE GANG: NOW DIRECTLY AFTER ABOUT -->
+
+    <section class="gang" id="gang">
+      <div class="container">
+        <div class="eyebrow">Meet your ocean crew</div>
+        <h2 class="section-title">THE GANG</h2>
+
+        <p class="section-intro">
+          Good people, good energy and a whole lot of ocean experience.
+          Meet the crew behind KEWL & THE GANG.
+        </p>
+
+        <div class="gang-grid">
+          <article class="person">
+            <img src="ethan.jpg" alt="Ethan">
+            <div class="person-info"><h3>Ethan</h3><p>Ocean Adventurer</p></div>
+          </article>
+
+          <article class="person">
+            <img src="jesse.jpg" alt="Jesse">
+            <div class="person-info"><h3>Jesse</h3><p>Ocean Adventurer</p></div>
+          </article>
+
+          <article class="person">
+            <img src="jack.jpg" alt="Jack">
+            <div class="person-info"><h3>Jack</h3><p>Ocean Adventurer</p></div>
+          </article>
+
+          <article class="person">
+            <img src="matthew.jpg" alt="Matthew">
+            <div class="person-info"><h3>Matthew</h3><p>Ocean Adventurer</p></div>
+          </article>
+
+          <article class="person">
+            <img src="Jazlyn_Molteno.png" alt="Jazlyn">
+            <div class="person-info"><h3>Jazlyn</h3><p>Ocean Adventurer</p></div>
+          </article>
+
+          <article class="person">
+            <img src="ella.jpg" alt="Ella">
+            <div class="person-info"><h3>Ella</h3><p>Ocean Adventurer</p></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1239,7 +1028,6 @@
 
     <section class="how" id="how">
       <div class="container">
-
         <div class="how-heading">
           <div class="eyebrow">Your adventure starts here</div>
           <h2 class="section-title">HOW IT WORKS</h2>
@@ -1250,28 +1038,12 @@
         </div>
 
         <div class="steps">
-
-          <div class="step">
-            <div class="step-number">01.</div>
-            <h3>BUY YOUR HOURS</h3>
-          </div>
-
-          <div class="step">
-            <div class="step-number">02.</div>
-            <h3>CHOOSE YOUR ADVENTURE</h3>
-          </div>
-
-          <div class="step">
-            <div class="step-number">03.</div>
-            <h3>CONNECT WITH THE GANG</h3>
-          </div>
-
+          <div class="step"><div class="step-number">01.</div><h3>BUY YOUR HOURS</h3></div>
+          <div class="step"><div class="step-number">02.</div><h3>CHOOSE YOUR ADVENTURE</h3></div>
+          <div class="step"><div class="step-number">03.</div><h3>CONNECT WITH THE GANG</h3></div>
         </div>
 
-        <div class="promo-strip">
-          Buy 2 hours. Get the 3rd hour FREE!
-        </div>
-
+        <div class="promo-strip">Buy 2 hours. Get the 3rd hour FREE!</div>
       </div>
     </section>
 
@@ -1279,13 +1051,11 @@
 
     <section class="services" id="services">
       <div class="container">
-
         <div class="services-heading">
           <div>
             <div class="eyebrow">Find your ocean adventure</div>
             <h2 class="section-title">WHAT WE DO</h2>
           </div>
-
           <p class="section-intro">
             From your first time on the water to your next big challenge,
             there's an adventure waiting for you.
@@ -1293,156 +1063,60 @@
         </div>
 
         <div class="services-grid">
-
           <article class="service-card">
             <div class="service-number">01 / LESSONS</div>
             <h3>Kitesurf Instruction</h3>
-            <p>
-              Learn the ropes, build confidence and experience the thrill
-              of kitesurfing with the gang.
-            </p>
+            <p>Learn the ropes, build confidence and experience the thrill of kitesurfing with the gang.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">02 / LESSONS</div>
             <h3>Surf Coaching</h3>
-            <p>
-              Improve your technique, find your flow and make the most
-              of your time in the waves.
-            </p>
+            <p>Improve your technique, find your flow and make the most of your time in the waves.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">03 / OCEAN EXPERIENCES</div>
             <h3>Freediving Experiences</h3>
-            <p>
-              Discover the underwater world and enjoy unforgettable
-              experiences beneath the surface.
-            </p>
+            <p>Discover the underwater world and enjoy unforgettable experiences beneath the surface.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">04 / OCEAN EXPERIENCES</div>
             <h3>Guided Spearfishing</h3>
-            <p>
-              Explore the ocean with experienced local guides and
-              discover the world of spearfishing.
-            </p>
+            <p>Explore the ocean with experienced local guides and discover the world of spearfishing.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">05 / COACHING</div>
             <h3>Spearfishing Coaching</h3>
-            <p>
-              Develop your skills, learn more about the ocean and
-              build confidence in the water.
-            </p>
+            <p>Develop your skills, learn more about the ocean and build confidence in the water.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">06 / ADVICE</div>
             <h3>Equipment Advice</h3>
-            <p>
-              Not sure what gear you need? Get practical advice
-              from people who actually use it.
-            </p>
+            <p>Not sure what gear you need? Get practical advice from people who actually use it.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">07 / CREW</div>
             <h3>Deckhands for Hire</h3>
-            <p>
-              Need an extra pair of hands on board? Connect with
-              experienced ocean-loving crew members.
-            </p>
+            <p>Need an extra pair of hands on board? Connect with experienced ocean-loving crew members.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">08 / PRIVATE ADVENTURES</div>
             <h3>Private Ocean Adventures</h3>
-            <p>
-              Book one or more of the gang for a personalised
-              ocean adventure in Cape Town.
-            </p>
+            <p>Book one or more of the gang for a personalised ocean adventure in Cape Town.</p>
           </article>
 
           <article class="service-card">
             <div class="service-number">09 / YOUR ADVENTURE</div>
             <h3>Book the Gang</h3>
-            <p>
-              Choose your lesson or adventure, book your hours
-              and spend time on the water with the gang.
-            </p>
+            <p>Choose your lesson or adventure, book your hours and spend time on the water with the gang.</p>
             <a href="#booking" class="service-link">Book your hours →</a>
           </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- THE GANG -->
-
-    <section class="gang" id="gang">
-      <div class="container">
-
-        <div class="eyebrow">Meet your ocean crew</div>
-        <h2 class="section-title">THE GANG</h2>
-
-        <p class="section-intro">
-          Good people, good energy and a whole lot of ocean experience.
-          Meet the crew behind KEWL & THE GANG.
-        </p>
-
-        <div class="gang-grid">
-
-          <article class="person">
-            <img src="ethan.jpg" alt="Ethan">
-            <div class="person-info">
-              <h3>Ethan</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
-          <article class="person">
-            <img src="jesse.jpg" alt="Jesse">
-            <div class="person-info">
-              <h3>Jesse</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
-          <article class="person">
-            <img src="jack.jpg" alt="Jack">
-            <div class="person-info">
-              <h3>Jack</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
-          <article class="person">
-            <img src="matthew.jpg" alt="Matthew">
-            <div class="person-info">
-              <h3>Matthew</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
-          <article class="person">
-            <img src="Jazlyn_Molteno.png" alt="Jazlyn">
-            <div class="person-info">
-              <h3>Jazlyn</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
-          <article class="person">
-            <img src="ella.jpg" alt="Ella">
-            <div class="person-info">
-              <h3>Ella</h3>
-              <p>Ocean Adventurer</p>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
@@ -1451,7 +1125,6 @@
 
     <section class="equipment" id="equipment">
       <div class="container equipment-inner">
-
         <div>
           <div class="eyebrow">No gear? No problem.</div>
           <h2>WE'LL HELP YOU GET EQUIPPED.</h2>
@@ -1463,14 +1136,12 @@
             We'll arrange suitable equipment through one of our trusted
             rental partners at preferential rates, where available.
           </p>
-
           <p>
             Equipment rental is charged separately and paid directly to
             the rental provider. All you need to do is show up, connect
             with the gang and enjoy your adventure.
           </p>
         </div>
-
       </div>
     </section>
 
@@ -1478,28 +1149,21 @@
 
     <section class="pricing" id="pricing">
       <div class="container pricing-grid">
-
         <div>
           <div class="eyebrow">Simple hourly rates</div>
           <h2 class="section-title">YOUR HOURS.<br>YOUR ADVENTURE.</h2>
-
           <p class="section-intro">
             Book one or two of the gang for your next adventure in Cape Town.
             Choose your currency below to see the hourly rate.
           </p>
-
-          <div class="booking-offer">
-            Buy 2 hours and get your 3rd hour FREE!
-          </div>
+          <div class="booking-offer">Buy 2 hours and get your 3rd hour FREE!</div>
         </div>
 
         <div class="price-panel">
           <h3>HOURLY RATES</h3>
           <p class="price-caption">Choose your preferred currency.</p>
 
-          <label class="currency-label" for="currency">
-            Select currency
-          </label>
+          <label class="currency-label" for="currency">Select currency</label>
 
           <select class="currency-select" id="currency">
             <option value="zar">🇿🇦 ZAR – South African Rand</option>
@@ -1513,28 +1177,22 @@
             <strong id="price">R750</strong>
           </div>
 
-          <div class="price-promo">
-            Buy 2 hours. Get your 3rd hour FREE!
-          </div>
+          <div class="price-promo">Buy 2 hours. Get your 3rd hour FREE!</div>
 
           <p class="price-note">
             All prices exclude equipment rental. Equipment rental is
             arranged separately and paid directly to the rental provider.
           </p>
 
-          <a
-            class="btn"
-            href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27d%20like%20to%20buy%20my%20hours%20and%20book%20an%20ocean%20adventure."
-            target="_blank"
-            rel="noopener noreferrer"
-            style="width:100%; margin-top:20px;"
-          >
+          <a class="btn"
+             href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27d%20like%20to%20buy%20my%20hours%20and%20book%20an%20ocean%20adventure."
+             target="_blank" rel="noopener noreferrer"
+             style="width:100%; margin-top:20px;">
             BUY YOUR HOURS ON WHATSAPP
           </a>
 
           <p class="cash-note">Cash is King! Talk to us.</p>
         </div>
-
       </div>
     </section>
 
@@ -1542,34 +1200,22 @@
 
     <section class="booking" id="booking">
       <div class="container">
-
         <div class="eyebrow">Let's get out on the water</div>
-
         <h2 class="section-title">HOW TO BOOK</h2>
-
         <p class="section-intro">
           Ready for an ocean adventure?
           <br>
           Book one or two of the gang for your next adventure in Cape Town.
         </p>
 
-        <div class="booking-phone">
-          WhatsApp us: +27 62 611 7413
-        </div>
+        <div class="booking-phone">WhatsApp us: +27 62 611 7413</div>
+        <p class="booking-offer">Buy 2 hours and get your 3rd hour FREE!</p>
 
-        <p class="booking-offer">
-          Buy 2 hours and get your 3rd hour FREE!
-        </p>
-
-        <a
-          class="btn"
-          href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27m%20interested%20in%20booking%20an%20ocean%20adventure."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a class="btn"
+           href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27m%20interested%20in%20booking%20an%20ocean%20adventure."
+           target="_blank" rel="noopener noreferrer">
           Message the Gang on WhatsApp
         </a>
-
       </div>
     </section>
 
@@ -1577,11 +1223,9 @@
 
     <section class="offerings" id="offerings">
       <div class="container">
-
         <div class="offerings-heading">
           <div class="eyebrow">More ways to be part of the gang</div>
           <h2 class="section-title">THE KEWL EXPERIENCE</h2>
-
           <p class="section-intro">
             It's more than just getting in the water. Book an adventure,
             rep the gang and discover new places with us.
@@ -1589,7 +1233,6 @@
         </div>
 
         <div class="offerings-grid">
-
           <article class="offering-card">
             <div class="offering-icon">🌊</div>
             <h3>BOOK THE GANG</h3>
@@ -1620,7 +1263,6 @@
             </p>
             <a href="#destinations" class="service-link">Explore destinations →</a>
           </article>
-
         </div>
       </div>
     </section>
@@ -1629,15 +1271,10 @@
 
     <section class="destinations" id="destinations">
       <div class="container">
-
         <div class="destination-content">
-
           <div class="destination-tag">THE NEXT ADVENTURE STARTS HERE</div>
 
-          <h2>
-            DESTINATION
-            <span>ADVENTURES 2028</span>
-          </h2>
+          <h2>DESTINATION <span>ADVENTURES 2028</span></h2>
 
           <div class="destination-slogan">
             Chase the wind. Ride the waves. Explore the world.
@@ -1689,12 +1326,9 @@
           </div>
 
           <div class="destination-cta">
-            <a
-              class="btn"
-              href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27d%20love%20to%20register%20my%20interest%20in%20the%202028%20Destination%20Adventures.%20Please%20keep%20me%20updated!"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="btn"
+               href="https://wa.me/27626117413?text=Hi%20KEWL%20%26%20THE%20GANG!%20I%27d%20love%20to%20register%20my%20interest%20in%20the%202028%20Destination%20Adventures.%20Please%20keep%20me%20updated!"
+               target="_blank" rel="noopener noreferrer">
               Register Your Interest on WhatsApp
             </a>
           </div>
@@ -1702,7 +1336,6 @@
           <div class="booking-phone" style="font-size:1.4rem;margin-top:30px;">
             WhatsApp: +27 62 611 7413
           </div>
-
         </div>
       </div>
     </section>
@@ -1713,7 +1346,6 @@
 
   <footer>
     <div class="container footer-inner">
-
       <div class="footer-brand">
         KEWL & THE GANG
         <span>OCEAN ADVENTURES</span>
@@ -1727,12 +1359,12 @@
 
       <div class="footer-links">
         <a href="#about">About</a>
+        <a href="#gang">Meet the Gang</a>
         <a href="#services">Adventures</a>
         <a href="#pricing">Pricing</a>
         <a href="#destinations">Travel</a>
         <a href="https://wa.me/27626117413" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
-
     </div>
   </footer>
 
