@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,7 +197,22 @@
         url("group-ocean.jpg") center/cover no-repeat;
     }
 
-    .hero-content { padding: 100px 0; max-width: 1000px; }
+    .hero-content {
+      padding: 75px 0;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-logo {
+      display: block;
+      width: clamp(190px, 25vw, 300px);
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 35px;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.25));
+    }
 
     .hero-label {
       display: inline-block;
@@ -214,7 +230,7 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -.025em;
-      max-width: 900px;
+      max-width: 100%;
     }
 
     .hero h1 span { display: block; color: var(--cyan); }
@@ -227,7 +243,12 @@
       font-weight: 600;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      justify-content: center;
+    }
 
     .hero-note {
       margin-top: 55px;
@@ -236,6 +257,7 @@
       font-weight: 700;
       letter-spacing: .18em;
       text-transform: uppercase;
+      text-align: center;
     }
 
     /* MEET THE GANG */
@@ -824,7 +846,12 @@
       .nav-links { display: none; }
 
       .hero { min-height: 720px; background-position: 58% center; }
-      .hero-content { padding: 90px 0; }
+      .hero-content { padding: 75px 0; }
+
+      .hero-logo {
+        width: clamp(170px, 48vw, 230px);
+        margin-bottom: 28px;
+      }
 
       .hero h1 { font-size: clamp(4rem, 17vw, 6.5rem); }
       .hero-note { margin-top: 40px; }
@@ -904,6 +931,13 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
+
+          <!-- LARGE HERO LOGO -->
+          <img
+            src="logo-transparent.png"
+            alt="KEWL & THE GANG Ocean Adventures"
+            class="hero-logo"
+          >
 
           <div class="hero-label">KEWL & THE GANG · CAPE TOWN</div>
 
