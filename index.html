@@ -202,9 +202,12 @@
       position: relative;
       isolation: isolate;
       background:
-        linear-gradient(90deg, rgba(3,19,27,.8) 0%, rgba(3,19,27,.5) 35%, rgba(3,19,27,.08) 65%, rgba(3,19,27,0) 100%),
+        /* Darker on the far left so the people behind the headline fade back
+           and the text reads cleanly; the crew on the right stays bright */
+        linear-gradient(90deg, rgba(3,19,27,.9) 0%, rgba(3,19,27,.65) 30%, rgba(3,19,27,.12) 55%, rgba(3,19,27,0) 100%),
         linear-gradient(0deg, rgba(3,19,27,.35), transparent 40%),
-        url("group-ocean.jpg") center/cover no-repeat;
+        /* 65% vertical = less empty sky on top, crew sits higher in the frame */
+        url("group-ocean.jpg") 40% 65%/cover no-repeat;
     }
 
     .hero-content { padding: 48px 0; max-width: 620px; }
