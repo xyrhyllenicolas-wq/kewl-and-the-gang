@@ -119,6 +119,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 25px;
+      transition: min-height .3s ease;
     }
 
     .brand {
@@ -128,13 +129,18 @@
       min-width: 260px;
     }
 
+    /* Nav logo starts big, shrinks once the page scrolls */
     .brand img {
-      width: 82px;
-      height: 76px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
       border-radius: 3px;
       flex-shrink: 0;
+      transition: width .3s ease, height .3s ease;
     }
+
+    header.scrolled .nav { min-height: 72px; }
+    header.scrolled .brand img { width: 58px; height: 58px; }
 
     .brand-text {
       font-family: "Barlow Condensed", sans-serif;
@@ -184,19 +190,30 @@
 
     /* HERO */
 
+    /* Hero fits in the first screen so the buttons are visible without scrolling.
+       Lighter overlay: dark only behind the text on the left, the crew on the right stays bright. */
     .hero {
-      min-height: 760px;
+      min-height: min(760px, calc(100vh - 100px));
+      min-height: min(760px, calc(100svh - 100px));
       display: flex;
       align-items: center;
       position: relative;
       isolation: isolate;
       background:
-        linear-gradient(90deg, rgba(3,19,27,.88), rgba(3,19,27,.42) 60%, rgba(3,19,27,.2)),
-        linear-gradient(0deg, rgba(3,19,27,.45), transparent 55%),
+        linear-gradient(90deg, rgba(3,19,27,.8) 0%, rgba(3,19,27,.5) 35%, rgba(3,19,27,.08) 65%, rgba(3,19,27,0) 100%),
+        linear-gradient(0deg, rgba(3,19,27,.35), transparent 40%),
         url("group-ocean.jpg") center/cover no-repeat;
     }
 
-    .hero-content { padding: 100px 0; max-width: 1000px; }
+    .hero-content { padding: 48px 0; max-width: 620px; }
+
+    /* Logo in the hero: on the left, above the headline, not covering the crew */
+    .hero-logo {
+      width: clamp(110px, 12vw, 150px);
+      height: auto;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.45));
+    }
 
     .hero-label {
       display: inline-block;
@@ -204,25 +221,25 @@
       font-size: .8rem;
       font-weight: 900;
       letter-spacing: .28em;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(4.2rem, 11vw, 9rem);
-      line-height: .82;
+      font-size: clamp(3.2rem, 7.5vw, 6.4rem);
+      line-height: .86;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: -.025em;
-      max-width: 900px;
+      letter-spacing: -.02em;
+      text-shadow: 0 4px 30px rgba(0,0,0,.35);
     }
 
     .hero h1 span { display: block; color: var(--cyan); }
 
     .hero-subtitle {
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
       color: #e2eff1;
-      margin: 30px 0 35px;
+      margin: 20px 0 26px;
       letter-spacing: .04em;
       font-weight: 600;
     }
@@ -230,7 +247,7 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
 
     .hero-note {
-      margin-top: 55px;
+      margin-top: 30px;
       color: rgba(255,255,255,.72);
       font-size: .72rem;
       font-weight: 700;
@@ -816,18 +833,29 @@
 
       .brand { gap: 12px; min-width: 0; }
 
-      .brand img { width: 65px; height: 60px; }
+      .brand img { width: 60px; height: 60px; }
+      header.scrolled .brand img { width: 48px; height: 48px; }
+      header.scrolled .nav { min-height: 64px; }
 
       .brand-text { font-size: 1.25rem; }
       .brand-text span { font-size: .7rem; }
 
-      .nav-links { display: none; }
+      /* On mobile, keep only the Book Now button visible */
+      .nav-links a:not(.nav-cta) { display: none; }
 
-      .hero { min-height: 720px; background-position: 58% center; }
-      .hero-content { padding: 90px 0; }
+      .hero {
+        min-height: calc(100svh - 82px);
+        background-position: 70% center;
+        background-image:
+          linear-gradient(0deg, rgba(3,19,27,.85) 0%, rgba(3,19,27,.55) 45%, rgba(3,19,27,.1) 75%),
+          url("group-ocean.jpg");
+      }
+      .hero .container { align-self: flex-end; }
+      .hero-content { padding: 40px 0; }
 
-      .hero h1 { font-size: clamp(4rem, 17vw, 6.5rem); }
-      .hero-note { margin-top: 40px; }
+      .hero-logo { width: 96px; }
+      .hero h1 { font-size: clamp(3rem, 14vw, 4.6rem); }
+      .hero-note { margin-top: 24px; }
 
       .about, .how, .services, .gang, .pricing, .booking, .offerings, .destinations {
         padding: 75px 0;
@@ -861,7 +889,8 @@
     }
 
     @media (max-width: 430px) {
-      .hero h1 { font-size: 3.8rem; }
+      .hero h1 { font-size: 3rem; }
+      .brand-text span { display: none; }
       .hero-subtitle { font-size: .95rem; }
       .hero-actions { flex-direction: column; align-items: stretch; }
       .btn { width: 100%; }
@@ -885,13 +914,10 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#gang">Meet the Gang</a>
-        <a href="#about">About</a>
-        <a href="#how">How It Works</a>
+        <a href="#gang">The Gang</a>
         <a href="#services">Adventures</a>
         <a href="#pricing">Pricing</a>
-        <a href="#offerings">More</a>
-        <a href="#destinations">Travel</a>
+        <a href="#destinations">Travel 2028</a>
         <a href="#booking" class="nav-cta">Book Now</a>
       </nav>
     </div>
@@ -905,7 +931,9 @@
       <div class="container">
         <div class="hero-content">
 
-          <div class="hero-label">KEWL & THE GANG · CAPE TOWN</div>
+          <img class="hero-logo" src="logo-transparent.png" alt="KEWL & THE GANG Ocean Adventures logo">
+
+          <div class="hero-label">CAPE TOWN OCEAN ADVENTURES</div>
 
           <h1>
             YOUR TIME.
@@ -1368,6 +1396,12 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Shrink the header (and its logo) once the visitor scrolls
+    const header = document.querySelector("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   </script>
 
 </body>
