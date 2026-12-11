@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +18,7 @@
       --blue: #087f98;
       --cyan: #19d3d0;
       --sand: #f5f2e9;
+      --lightocean: #dff4f3;
       --yellow: #ffd329;
       --white: #ffffff;
       --muted: #a9c0c7;
@@ -193,19 +193,10 @@
       background:
         linear-gradient(90deg, rgba(3,19,27,.88), rgba(3,19,27,.42) 60%, rgba(3,19,27,.2)),
         linear-gradient(0deg, rgba(3,19,27,.45), transparent 55%),
-        url("lightocean.jpg") center/cover no-repeat;
+        url("group-ocean.jpg") center/cover no-repeat;
     }
 
     .hero-content { padding: 100px 0; max-width: 1000px; }
-
-    .hero-logo {
-      display: block;
-      width: min(420px, 85vw);
-      max-height: 300px;
-      object-fit: contain;
-      object-position: left center;
-      margin-bottom: 35px;
-    }
 
     .hero-label {
       display: inline-block;
@@ -244,6 +235,58 @@
       font-size: .72rem;
       font-weight: 700;
       letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* MEET THE GANG */
+
+    .gang {
+      padding: 105px 0;
+      background: var(--lightocean);
+      color: var(--ink);
+    }
+
+    .gang .eyebrow { color: var(--blue); }
+    .gang .section-intro { color: #53666c; }
+
+    .gang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .person {
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(6,27,37,.08);
+    }
+
+    .person img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .4s ease;
+    }
+
+    .person:hover img { transform: scale(1.04); }
+
+    .person-info { padding: 22px 24px 25px; }
+
+    .person-info h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .person-info p {
+      margin-top: 5px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
       text-transform: uppercase;
     }
 
@@ -294,58 +337,6 @@
       font-weight: 900;
       text-transform: uppercase;
       transform: rotate(-4deg);
-    }
-
-    /* THE GANG */
-
-    .gang {
-      padding: 105px 0;
-      background: var(--sand);
-      color: var(--ink);
-    }
-
-    .gang .eyebrow { color: var(--blue); }
-    .gang .section-intro { color: #53666c; }
-
-    .gang-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 45px;
-    }
-
-    .person {
-      background: white;
-      overflow: hidden;
-      box-shadow: 0 10px 35px rgba(6,27,37,.08);
-    }
-
-    .person img {
-      width: 100%;
-      height: 340px;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform .4s ease;
-    }
-
-    .person:hover img { transform: scale(1.04); }
-
-    .person-info { padding: 22px 24px 25px; }
-
-    .person-info h3 {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .person-info p {
-      margin-top: 5px;
-      color: var(--blue);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
     }
 
     /* HOW IT WORKS */
@@ -835,12 +826,6 @@
       .hero { min-height: 720px; background-position: 58% center; }
       .hero-content { padding: 90px 0; }
 
-      .hero-logo {
-        width: min(340px, 88vw);
-        max-height: 240px;
-        margin-bottom: 30px;
-      }
-
       .hero h1 { font-size: clamp(4rem, 17vw, 6.5rem); }
       .hero-note { margin-top: 40px; }
 
@@ -900,8 +885,8 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#about">About</a>
         <a href="#gang">Meet the Gang</a>
+        <a href="#about">About</a>
         <a href="#how">How It Works</a>
         <a href="#services">Adventures</a>
         <a href="#pricing">Pricing</a>
@@ -919,7 +904,6 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
-          <img class="hero-logo" src="logo-transparent.png" alt="KEWL & THE GANG Ocean Adventures">
 
           <div class="hero-label">KEWL & THE GANG · CAPE TOWN</div>
 
@@ -944,41 +928,7 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-
-    <section class="about" id="about">
-      <div class="container about-grid">
-        <div class="about-copy">
-          <div class="eyebrow">A little about us</div>
-          <h2 class="section-title">OCEAN ADVENTURES</h2>
-
-          <p>
-            <strong>We're a gang of friends who grew up in and around the ocean.</strong>
-            It's our playground, our passion and our way of life.
-          </p>
-
-          <p>
-            We're surfers, kitesurfers, freedivers, spearfishermen and all-round
-            ocean adventurers. We want to share our skills, our favourite spots
-            and our love for the ocean with you.
-          </p>
-
-          <p>
-            Whether you're a complete beginner, looking to level up or simply
-            wanting an epic ocean adventure with some cool people – we're it!
-          </p>
-
-          <a href="#services" class="btn">Explore Our Adventures</a>
-        </div>
-
-        <div class="about-image">
-          <img src="group-ocean.jpg" alt="The KEWL & THE GANG ocean crew">
-          <div class="about-stamp">Only good vibes!</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MEET THE GANG: NOW DIRECTLY AFTER ABOUT -->
+    <!-- MEET THE GANG -->
 
     <section class="gang" id="gang">
       <div class="container">
@@ -1020,6 +970,40 @@
             <img src="ella.jpg" alt="Ella">
             <div class="person-info"><h3>Ella</h3><p>Ocean Adventurer</p></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">A little about us</div>
+          <h2 class="section-title">OCEAN ADVENTURES</h2>
+
+          <p>
+            <strong>We're a gang of friends who grew up in and around the ocean.</strong>
+            It's our playground, our passion and our way of life.
+          </p>
+
+          <p>
+            We're surfers, kitesurfers, freedivers, spearfishermen and all-round
+            ocean adventurers. We want to share our skills, our favourite spots
+            and our love for the ocean with you.
+          </p>
+
+          <p>
+            Whether you're a complete beginner, looking to level up or simply
+            wanting an epic ocean adventure with some cool people – we're it!
+          </p>
+
+          <a href="#services" class="btn">Explore Our Adventures</a>
+        </div>
+
+        <div class="about-image">
+          <img src="group-ocean.jpg" alt="The KEWL & THE GANG ocean crew">
+          <div class="about-stamp">Only good vibes!</div>
         </div>
       </div>
     </section>
@@ -1358,8 +1342,8 @@
       </div>
 
       <div class="footer-links">
-        <a href="#about">About</a>
         <a href="#gang">Meet the Gang</a>
+        <a href="#about">About</a>
         <a href="#services">Adventures</a>
         <a href="#pricing">Pricing</a>
         <a href="#destinations">Travel</a>
