@@ -125,22 +125,27 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 0;
       min-width: 260px;
+      transition: gap .3s ease;
     }
 
-    /* Nav logo starts big, shrinks once the page scrolls */
+    /* Nav logo is hidden while the big hero logo is on screen,
+       and slides in once the hero logo scrolls out of view (only one logo at a time) */
     .brand img {
-      width: 96px;
-      height: 96px;
+      width: 0;
+      height: 58px;
+      opacity: 0;
       object-fit: contain;
       border-radius: 3px;
       flex-shrink: 0;
-      transition: width .3s ease, height .3s ease;
+      transition: width .3s ease, opacity .3s ease;
     }
 
+    header.show-logo .brand { gap: 16px; }
+    header.show-logo .brand img { width: 58px; opacity: 1; }
+
     header.scrolled .nav { min-height: 72px; }
-    header.scrolled .brand img { width: 58px; height: 58px; }
 
     .brand-text {
       font-family: "Barlow Condensed", sans-serif;
@@ -831,10 +836,11 @@
 
       .nav { min-height: 82px; }
 
-      .brand { gap: 12px; min-width: 0; }
+      .brand { min-width: 0; }
 
-      .brand img { width: 60px; height: 60px; }
-      header.scrolled .brand img { width: 48px; height: 48px; }
+      .brand img { height: 48px; }
+      header.show-logo .brand { gap: 12px; }
+      header.show-logo .brand img { width: 48px; }
       header.scrolled .nav { min-height: 64px; }
 
       .brand-text { font-size: 1.25rem; }
@@ -1397,11 +1403,21 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Shrink the header (and its logo) once the visitor scrolls
+    // Shrink the header once the visitor scrolls
     const header = document.querySelector("header");
     const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Show the nav logo only when the hero logo is no longer visible
+    const heroLogo = document.querySelector(".hero-logo");
+    if (heroLogo && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle("show-logo", !entry.isIntersecting);
+      }, { rootMargin: "-100px 0px 0px 0px" }).observe(heroLogo);
+    } else {
+      header.classList.add("show-logo");
+    }
   </script>
 
 </body>
